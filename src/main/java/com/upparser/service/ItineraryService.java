@@ -17,7 +17,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class ItineraryService {
@@ -54,7 +53,7 @@ public class ItineraryService {
                         this::firstDepartureDateOf,
                         Comparator.nullsLast(Comparator.reverseOrder())
                 ))
-                .collect(Collectors.toList());
+                .toList();
     }
 
     private LocalDateTime firstDepartureDateOf(Itinerary itinerary) {
@@ -74,7 +73,7 @@ public class ItineraryService {
         }
         return dtos.stream()
                 .map(this::convertTripLeg)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     private TripLeg convertTripLeg(ParsedItineraryDto.ParsedTripLegDto dto) {

@@ -327,7 +327,15 @@ class DocumentParserServiceTest {
      * on the read side: for a standard Type1/Helvetica font without an explicit
      * Encoding entry, PDFBox falls back to WinAnsiEncoding, which maps all
      * plain ASCII code points correctly.
+     *
+     * <p>Note: {@code \n} is used deliberately throughout this method instead of
+     * {@code %n}.  PDF cross-reference table entries must be exactly 20 bytes
+     * (ISO 32000 §7.5.4); a platform-native line separator would make each entry
+     * 21 bytes on Windows, corrupting every byte offset in the xref table.  The
+     * final {@code getBytes(US_ASCII)} call encodes the complete PDF as a fixed
+     * byte stream regardless of the host platform.
      */
+    @SuppressWarnings("java:S3457") // \n is intentional — PDF xref entries require an exact 20-byte length
     private byte[] createPdfBytes(String text) {
         String content = "BT /F1 12 Tf 50 700 Td (" + text + ") Tj ET";
 
