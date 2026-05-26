@@ -24,6 +24,8 @@ public class ItineraryEntity {
     private String firstDepartureDate;
     private String createdAt;
 
+    // Required by the DynamoDB Enhanced Client: @DynamoDbBean uses reflection
+    // to instantiate the entity, so a public no-arg constructor must be present.
     public ItineraryEntity() {
     }
 
