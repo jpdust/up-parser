@@ -1,0 +1,27 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+logging:
+  level:
+    # PDFBox silently recovers from broken system font files on macOS (GSUB/cmap
+    # parse errors in OpenType fonts).  These are logged at ERROR internally but
+    # do not affect text extraction correctness.
+    org.apache.fontbox: OFF
+    org.apache.pdfbox.pdmodel.font: OFF
+    org.apache.pdfbox: WARN
+
+aws:
+  region: us-east-1
+  dynamodb:
+    endpoint: ${DYNAMODB_ENDPOINT:http://localhost:4566}
+  credentials:
+    access-key: test
+    secret-key: test
+
+anthropic:
+  api-key: test-api-key
+  model: claude-opus-4-6
+  max-tokens: 4096
