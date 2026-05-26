@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- PDFBox silently recovers from broken system font files on macOS (GSUB/cmap
+         parse errors in OpenType fonts). The errors do not affect text extraction
+         correctness but produce noisy stack traces in test output. -->
+    <logger name="org.apache.fontbox"            level="OFF"/>
+    <logger name="org.apache.pdfbox.pdmodel.font" level="OFF"/>
+    <logger name="org.apache.pdfbox"             level="WARN"/>
+
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

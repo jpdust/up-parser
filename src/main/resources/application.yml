@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: up-parser
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: 8080
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  dynamodb:
+    endpoint: ${AWS_DYNAMODB_ENDPOINT:}
+  credentials:
+    access-key: ${AWS_ACCESS_KEY_ID:}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:}
+
+anthropic:
+  api-key: ${ANTHROPIC_API_KEY}
+  model: claude-opus-4-6
+  max-tokens: 4096
+
+logging:
+  level:
+    com.upparser: INFO
